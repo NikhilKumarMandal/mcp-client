@@ -1,9 +1,9 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
+import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import OpenAI from "openai";
-import { FunctionTool } from "openai/resources/beta.js";
+import type { FunctionTool } from "openai/resources/beta.js";
 import readline from "readline/promises";
 
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
@@ -119,7 +119,7 @@ class MCPClient {
         const finalText = [];
 
         const choice = response.choices[0];
-        const assistantMessage = choice.message;
+        const assistantMessage = choice!.message;
 
         if (assistantMessage.content) {
             finalText.push(assistantMessage.content);
@@ -165,9 +165,9 @@ class MCPClient {
                     messages,
                 });
 
-            if (followupResponse.choices[0].message.content) {
+            if (followupResponse!.choices[0]!.message.content) {
                 finalText.push(
-                    followupResponse.choices[0].message.content
+                    followupResponse.choices[0]!.message.content
                 );
             }
         }
@@ -216,7 +216,7 @@ async function main() {
 
     try {
         await mcpClient.connectToServer(
-            process.argv[2],
+            process.argv[2]!,
             "remote"
         );
         await mcpClient.chatLoop();
